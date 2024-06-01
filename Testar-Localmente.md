@@ -142,6 +142,19 @@ services:
     image: minha-imagem:1.7.10
 ```
 
+### Secrets
+
+Secrets são dados (geralmente strings) gerenciados pelo usuário local e que devem ser utilizados durante a execução do container, mas que não podem ser expostos ou publicados.
+
+Estes são os secrets que **devem** existir para que os containers de **banco de dados** funcionem:
+
+- `docker/db/secrets/username`: Nome do usuário criado caso seja a primeira vez iniciando
+- `docker/db/secrets/passwd`: Senha do usuário criado caso seja a primeira vez iniciando
+- `docker/db/secrets/root-passwd`: Senha do usuário root (administrador/mestre)
+- `docker/db/secrets/default-db-name`: Nome do banco de dados padrão
+
+Para criar secrets simplesmente crie os arquivos citados ou copie outros para os mesmos locais com exatamente os mesmos nomes. Caso for preencher os secrets com um editor de texto tome cuidado com ferramentas de formatação e caracteres invisíveis, pois, espaços em branco e novas linhas importam; docker não faz nenhum tipo de processamento nesses arquivos, da forma que estão salvos é como o serão entregues dentro do container, e dependendo do contexto, a aplicação que vai se alimentar desses arquivos também não vai fazer nenhuma tranformação ou teste, portanto senhas podem conter espaços e novas linhas (`\n` ou _Enter_).
+
 ### Subir localmente
 
 Com a imagem do seu backend pronta, continue no diretório onde está `docker-compose.yml` e rode esse comando para subir todos os serviços:
