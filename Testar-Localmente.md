@@ -51,3 +51,107 @@ wsl --set-default-version 2
 [^2]: https://docs.docker.com/desktop/install/windows-install/
 [^3]: https://docs.docker.com/desktop/troubleshoot/topics/#virtualization
 [^4]: https://www.virtualmetric.com/blog/how-to-enable-hardware-virtualization
+
+## Docker
+
+Docker Desktop vai configurar todo o ambiente e disponibilizar uma interface para inspecionar containers, imagens e volumes.
+
+Baixe e instale o [Docker Desktop](https://docs.docker.com/desktop/install/windows-install/). Depois, reinicie seu computador.
+
+### Criar imagem Backend
+
+Antes de criar a imagem, decida o que quer testar. Depois, abra um terminal no mesmo diretório onde está o `docker-compose.yml` e execute:
+
+```batch
+docker compose build backend
+```
+
+#### Produção
+
+Para produção, docker vai baixar uma cópia fresca do repósitotório. Em `docker-compose.yml` você deve especificar a imagem `prod` além do seu repositório e a branch relevante.
+
+```yaml
+services:
+  backend:
+    build:
+      # Relevante:
+      target: prod
+      args:
+        REPO: <repositorio>
+        BRANCH: <branch>
+```
+
+#### Desenvolvimento
+
+Os arquivos na imagem de desenvolvimento são copiados localmente, portanto, especificar um repositório e uma branch não produz efeito algum. `.dockerignore` especifica quais arquivos não devem ser copiados. Atualmente apenas os diretórios `frontend/` e `backend/` são inclusos.
+
+```yaml
+services:
+  backend:
+    build:
+      # Relevante:
+      target: dev
+```
+
+### Identificar imagens
+
+Sempre que você criar uma versão nova da imagem ela terá o nome definido em `services.backend.image`, porém, imagens anteriores não são apagadas. Liste as imagens salvas com o comando:
+
+```batch
+docker images
+```
+
+Após multiplas builds, sua lista de imagens vai se parecer com isso:
+
+```
+REPOSITORY           TAG       IMAGE ID       CREATED          SIZE
+apam-backend         latest    e28448f914b5   13 seconds ago   133MB
+<none>               <none>    33fb300ff1bc   25 hours ago     133MB
+<none>               <none>    364b43bf32e2   2 days ago       133MB
+...
+mysql                5.6       dd3b2a5dcb48   2 years ago      303MB
+```
+
+`IMAGE ID` é o identificador único de cada imagem. `REPOSITORY` e `TAG` são definidos pelo usuário para identificar a imagem em um repositórios de imagens como Docker Hub; servem para identificar a imagem que deseja usar na hora de rodar um container ou simplesmente ler mais facilmente, mas não têm nenhum significado em particular para o ciclo de desenvolvimento ou testes.
+
+Se quiser identificar facilmente diversas versões de um container, você pode especificar o nome da imagem antes de criá-la, em `docker-compose.yml`, ou depois, na linha de comando.
+
+```yaml
+services:
+  backend:
+    # Vai CRIAR a imagem com esse nome
+    image: minha-imagem:1.7.10
+```
+
+ou
+
+```batch
+# Vai NOMEAR uma imagem existente
+docker image tag <id-da-imagem> <repository>:<tag>
+
+# Exemplo:
+docker image tag 33fb300ff1bc minha-imagem:1.7.10
+```
+
+Independente de como escolha nomear uma imagem, o nome da imagem que deseja usar para rodar o container **deve** ser especificado em `services.backend.image`.
+
+```yaml
+services:
+  backend:
+    # Vai RODAR o container com essa imagem
+    image: minha-imagem:1.7.10
+```
+
+### Subir localmente
+
+Com a imagem do seu backend pronta, continue no diretório onde está `docker-compose.yml` e rode esse comando para subir todos os serviços:
+
+```batch
+docker compose up -d
+```
+
+A flag `-d` vai executar os containers em segundo plano; caso contrário, fechar o terminal vai interrompê-los e deletá-los.
+
+### Docker Desktop
+
+Confira o [guia oficial](https://docs.docker.com/desktop/use-desktop/) de como navegar no Docker Desktop.
