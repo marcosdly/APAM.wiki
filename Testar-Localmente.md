@@ -33,7 +33,7 @@ Virtualização de hardware <sup>[^3]</sup> <sup>[^4]</sup> também é necessár
 - Windows 11 21H2 ou Windows 10 21H2
 - Virtualização de hardware <sup>[^3]</sup> <sup>[^4]</sup>
 
-### Setup
+### Configurar
 
 Tenha certeza de estar utilizando versão 2 do kernel WSL:
 
