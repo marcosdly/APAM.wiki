@@ -163,7 +163,8 @@ Com a imagem do seu backend pronta, continue no diretório onde está `docker-co
 docker compose up -d
 ```
 
-A flag `-d` vai executar os containers em segundo plano; caso contrário, fechar o terminal vai interrompê-los e deletá-los.
+> [!IMPORTANT]
+> A flag `-d` vai executar os containers em segundo plano; caso contrário, fechar o terminal vai interrompê-los e deletá-los.
 
 ### Docker Desktop
 
