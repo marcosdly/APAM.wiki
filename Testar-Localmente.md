@@ -47,11 +47,6 @@ wsl --set-default-version 2
 > [!IMPORTANT]
 > É possível integrar docker com outras distribuições instaladas e rodar comandos Docker a partir delas, mas isso não é recomendado. Transferir dados e arquivos é consideravelmente mais rápido a partir do Windows.
 
-[^1]: https://docs.docker.com/desktop/wsl/
-[^2]: https://docs.docker.com/desktop/install/windows-install/
-[^3]: https://docs.docker.com/desktop/troubleshoot/topics/#virtualization
-[^4]: https://www.virtualmetric.com/blog/how-to-enable-hardware-virtualization
-
 ## Docker
 
 Docker Desktop vai configurar todo o ambiente e disponibilizar uma interface para inspecionar containers, imagens e volumes.
@@ -169,3 +164,22 @@ docker compose up -d
 ### Docker Desktop
 
 Confira o [guia oficial](https://docs.docker.com/desktop/use-desktop/) de como navegar no Docker Desktop.
+
+***
+
+<!-- Linking -->
+
+[^1]: https://docs.docker.com/desktop/wsl/
+[^2]: https://docs.docker.com/desktop/install/windows-install/
+[^3]: https://docs.docker.com/desktop/troubleshoot/topics/#virtualization
+[^4]: https://www.virtualmetric.com/blog/how-to-enable-hardware-virtualization
+
+<!-- Indexing -->
+
+`^1`: https://docs.docker.com/desktop/wsl/
+
+`^2`: https://docs.docker.com/desktop/install/windows-install/
+
+`^3`: https://docs.docker.com/desktop/troubleshoot/topics/#virtualization
+
+`^4`: https://www.virtualmetric.com/blog/how-to-enable-hardware-virtualization
